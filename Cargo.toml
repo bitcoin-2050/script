@@ -1,0 +1,64 @@
+[package]
+name = "bitcoin2050-script"
+version = "1.0.0"
+description = "May this input spend that coin? Every Bitcoin script, from P2PK to tapscript, judged as the network does."
+authors = ["Mounir R'Quiba"]
+edition = "2024"
+rust-version = "1.89"
+license = "AGPL-3.0-or-later"
+homepage = "https://bitcoin2050.org"
+repository = "https://github.com/bitcoin-2050/script"
+readme = "README.md"
+keywords = ["bitcoin", "script", "taproot", "tapscript", "signature"]
+categories = ["cryptography::cryptocurrencies"]
+include = ["/src/**", "/README.md", "/CHANGELOG.md", "/LICENSE", "/NOTICE"]
+
+[dependencies]
+# Transactions, and the hashes of scripts and signatures.
+bitcoin2050-primitives = "1.0.0"
+# The heights where each rule starts, on every network.
+bitcoin2050-consensus = "1.0.0"
+# libsecp256k1 0.8.0, the curve of Bitcoin: ECDSA, BIP340 and the taproot tweak.
+curve = { package = "secp256k1", version = "0.33.1" }
+
+[dev-dependencies]
+# A second implementation of the signature hashes, to compare with.
+bitcoin = "0.32"
+# HASH160 for the scripts of the tests, from another crate.
+bitcoin_hashes = "0.14"
+# An older libsecp256k1, 0.4.1: it signs for the tests, and its verdicts are compared with the crate's.
+secp256k1 = "0.29.100"
+# The test vectors are JSON.
+serde_json = "1"
+
+# The tests judge every vector under every set of rules: optimised, they take seconds, and overflow
+# checks stay on.
+[profile.test]
+opt-level = 2
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+unused_must_use = "deny"
+unused_qualifications = "warn"
+unreachable_pub = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# Errors are never swallowed, and external data never panics the process.
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+let_underscore_must_use = "deny"
+indexing_slicing = "warn"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+min_ident_chars = "warn"
+# A new variant shows every match that must decide what to do with it.
+wildcard_enum_match_arm = "warn"
+too_many_lines = "warn"
+cognitive_complexity = "warn"
+nonminimal_bool = "warn"
+allow_attributes_without_reason = "warn"
+shadow_unrelated = "warn"
