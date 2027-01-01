@@ -1,5 +1,7 @@
 # bitcoin2050-script
 
+[![tests](https://github.com/bitcoin-2050/script/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/bitcoin-2050/script/actions/workflows/tests.yml) [![crates.io](https://img.shields.io/crates/v/bitcoin2050-script)](https://crates.io/crates/bitcoin2050-script) [![docs.rs](https://img.shields.io/docsrs/bitcoin2050-script)](https://docs.rs/bitcoin2050-script) [![license](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue)](https://github.com/bitcoin-2050/script/blob/main/LICENSE)
+
 ![bitcoin2050-script runs the script of a Bitcoin coin as the network does, and says whether an input may spend it, or why not.](https://bitcoin2050.org/pictures/script/cover.svg)
 
 May this input spend that coin? This crate answers as the network does, for every Bitcoin script: P2PK, P2PKH, P2SH, segwit, taproot, tapscript.
